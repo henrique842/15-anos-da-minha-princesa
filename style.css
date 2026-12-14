@@ -1,0 +1,477 @@
+:root {
+  --bg-blush: #fff6f9;
+  --bg-rose: #fbdce6;
+  --card-cream: rgba(255, 253, 254, 0.94);
+  --gold: #e5b96b;
+  --gold-bright: #f7d996;
+  --gold-dark: #b38234;
+  --rose-accent: #e86b91;
+  --rose-glow: rgba(244, 130, 168, 0.45);
+  --gold-glow: rgba(235, 189, 104, 0.55);
+  --wine-text: #4a2230;
+  --muted-text: #7d5462;
+  --border-gold: rgba(229, 185, 107, 0.65);
+  --shadow-luminous: 0 20px 55px rgba(219, 120, 152, 0.24), 0 0 35px rgba(245, 203, 122, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(255, 232, 240, 0.9) 0%, transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(255, 224, 186, 0.45) 0%, transparent 55%),
+    linear-gradient(135deg, #fff9fb 0%, var(--bg-blush) 48%, var(--bg-rose) 100%);
+  color: var(--wine-text);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Brilhos ambientais suaves no fundo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.95) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(245, 201, 122, 0.75) 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(242, 133, 168, 0.65) 1px, transparent 2px);
+  background-size: 130px 130px, 190px 190px, 95px 95px;
+  background-position: 0 0, 45px 70px, 20px 35px;
+  pointer-events: none;
+  animation: twinkleBg 5s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes twinkleBg {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.95; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Partículas flutuantes com brilho */
+#particles-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.floating-particle {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp linear forwards;
+  user-select: none;
+  text-shadow: 0 0 10px rgba(255, 226, 158, 0.95), 0 0 18px rgba(242, 122, 162, 0.75);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.75) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-108vh) scale(1.2) rotate(24deg);
+    opacity: 0;
+  }
+}
+
+/* Palco em 3 colunas: 2 fotos à esquerda | Cartão | 2 fotos à direita */
+.stage {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: minmax(145px, 195px) minmax(290px, 560px) minmax(145px, 195px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 32px);
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.side-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, 5vh, 52px);
+  align-items: center;
+}
+
+/* Polaroids com brilho perolado e borda dourada luminosa */
+.polaroid {
+  width: 100%;
+  max-width: 185px;
+  background: linear-gradient(145deg, #ffffff 0%, #fff8fb 65%, #fff5eb 100%);
+  padding: 9px 9px 14px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(235, 192, 114, 0.7);
+  box-shadow:
+    0 14px 30px rgba(186, 92, 124, 0.2),
+    0 0 22px rgba(255, 224, 166, 0.55),
+    inset 0 0 12px rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  user-select: none;
+  position: relative;
+}
+
+.polaroid:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 20px 38px rgba(196, 92, 128, 0.28),
+    0 0 32px rgba(247, 212, 134, 0.85);
+  z-index: 10;
+}
+
+.tilt-left-1 {
+  transform: rotate(-4.5deg);
+}
+
+.tilt-left-2 {
+  transform: rotate(3.8deg);
+}
+
+.tilt-right-1 {
+  transform: rotate(4.2deg);
+}
+
+.tilt-right-2 {
+  transform: rotate(-3.8deg);
+}
+
+.polaroid-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  background: #fbeaf0;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+.polaroid-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(1.04) contrast(1.02);
+}
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(196, 92, 128, 0.68), rgba(197, 150, 72, 0.68));
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  text-align: center;
+  padding: 6px;
+}
+
+.polaroid:hover .photo-overlay {
+  opacity: 1;
+}
+
+.polaroid-caption {
+  margin-top: 8px;
+  text-align: center;
+  font-family: 'Parisienne', cursive;
+  font-size: 20px;
+  color: var(--wine-text);
+  text-shadow: 0 0 10px rgba(242, 165, 190, 0.45);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Cartão Principal com efeito cristal/luminoso */
+.main-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 249, 251, 0.94) 55%, rgba(255, 245, 236, 0.96) 100%);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--border-gold);
+  border-radius: 26px;
+  padding: clamp(26px, 4vw, 44px) clamp(20px, 3.5vw, 42px);
+  box-shadow:
+    var(--shadow-luminous),
+    inset 0 0 28px rgba(255, 255, 255, 0.95);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Moldura interna brilhante */
+.main-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(235, 192, 114, 0.55);
+  border-radius: 19px;
+  box-shadow: inset 0 0 16px rgba(255, 234, 186, 0.45);
+  pointer-events: none;
+}
+
+/* Reflexo de luz diagonal suave passando pelo cartão */
+.main-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 239, 199, 0.45),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: cardSheen 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes cardSheen {
+  0%, 55% {
+    left: -65%;
+  }
+  100% {
+    left: 135%;
+  }
+}
+
+.crown-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.gold-line {
+  width: 52px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.crown-icon {
+  width: 36px;
+  height: 24px;
+  filter: drop-shadow(0 0 8px rgba(235, 189, 104, 0.85));
+}
+
+.date-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  text-shadow: 0 0 12px rgba(245, 206, 130, 0.65);
+  margin-bottom: 12px;
+}
+
+/* Título principal com brilho dourado cintilante */
+.main-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #a87528 0%, #f0c975 30%, #fff3cc 50%, #dfae56 70%, #a87528 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(229, 185, 107, 0.42));
+  animation: goldShimmer 4.2s linear infinite;
+  margin-bottom: 4px;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.script-subtitle {
+  font-family: 'Alex Brush', cursive;
+  font-size: clamp(2.1rem, 3.9vw, 3rem);
+  font-weight: 400;
+  color: var(--rose-accent);
+  text-shadow: 0 0 14px rgba(244, 130, 168, 0.45), 0 2px 6px rgba(255, 255, 255, 0.9);
+  line-height: 1.15;
+}
+
+.heart-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px auto 18px;
+}
+
+.thin-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  box-shadow: 0 0 6px var(--gold-glow);
+}
+
+.pulse-heart {
+  color: var(--rose-accent);
+  font-size: 17px;
+  text-shadow: 0 0 12px rgba(232, 107, 145, 0.85);
+  animation: heartbeat 1.6s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+.love-text {
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+  line-height: 1.65;
+  color: var(--wine-text);
+  max-width: 450px;
+  margin: 0 auto 20px;
+}
+
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.badge-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wine-text);
+  background: linear-gradient(135deg, #ffffff 0%, #fff2f6 100%);
+  border: 1px solid rgba(229, 185, 107, 0.65);
+  border-radius: 999px;
+  padding: 5px 13px;
+  box-shadow: 0 4px 12px rgba(235, 189, 104, 0.22), inset 0 0 8px #ffffff;
+}
+
+.card-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(229, 185, 107, 0.7), transparent);
+  margin: 0 auto 16px;
+}
+
+.signature-block {
+  margin-bottom: 18px;
+}
+
+.signature-prefix {
+  display: block;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted-text);
+  margin-bottom: 2px;
+}
+
+.signature-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.2rem;
+  color: var(--wine-text);
+  text-shadow: 0 0 12px rgba(235, 189, 104, 0.45);
+  line-height: 1.1;
+}
+
+/* Botão principal luminoso com reflexo animado */
+.love-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 243, 214, 0.85);
+  background: linear-gradient(135deg, #f0769b 0%, #e6b25c 50%, #f0769b 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 4px rgba(120, 42, 68, 0.35);
+  cursor: pointer;
+  box-shadow:
+    0 10px 25px rgba(232, 107, 145, 0.42),
+    0 0 20px rgba(242, 196, 114, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.4s ease;
+}
+
+.love-action-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background-position: right center;
+  box-shadow:
+    0 14px 30px rgba(232, 107, 145, 0.52),
+    0 0 28px rgba(247, 212, 134, 0.9);
+}
+
+.love-action-btn:active {
+  transform: scale(0.97);
+}
+
+/* Responsivo para telemóveis estreitos */
+@media (max-width: 560px) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .main-card {
+    order: 1;
+  }
+
+  .side-left {
+    order: 2;
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .side-right {
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .polaroid {
+    max-width: 155px;
+  }
+}
